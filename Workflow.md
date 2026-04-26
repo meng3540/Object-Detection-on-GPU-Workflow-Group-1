@@ -23,7 +23,7 @@ Webcam Input -> YOLOv8 Model -> TensorRT Optimization -> GPU/CPU Inference -> Ou
 ---
 
 ## Workflow Steps
-```markdown
+
 ### Step 1: System Setup
 
 Commands used:
@@ -31,7 +31,7 @@ Commands used:
 sudo apt-get update  
 sudo apt-get upgrade  
 sudo apt-get install cmake wget curl  
-
+```
 Verify TensorRT:
 
 dpkg -l | grep nvinfer  
@@ -41,12 +41,12 @@ dpkg -l | grep nvinfer
 ### Step 2: Clone Repository
 
 Commands used:
-
+```bash
 git clone https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano.git  
 cd YoloV8-TensorRT-Jetson_Nano  
 
 git checkout tensorrt10  
-
+```
 ---
 
 ### Step 3: Verify Model Files
