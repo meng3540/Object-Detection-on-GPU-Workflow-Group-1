@@ -393,6 +393,16 @@ Overall:
 
 ---
 
+## Code Availability
+
+All source code used in this workflow is obtained directly from the original repository:
+
+https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano
+
+The modifications described in this document are applied on top of this repository.
+
+---
+
 ## References
 
 - https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano  
