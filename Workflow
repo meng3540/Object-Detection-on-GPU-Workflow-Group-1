@@ -1,1 +1,42 @@
+# Step 2: Develop the Workflow
 
+## Overview
+
+The objective of this workflow is to implement real-time object detection on an embedded Jetson device using a pre-trained YOLOv8 model optimized with TensorRT.
+
+The workflow follows a structured pipeline:
+1. System setup and environment preparation  
+2. Repository setup and dependency verification  
+3. Model preparation (ONNX → TensorRT engine)  
+4. Code modification for live webcam input  
+5. Compilation and execution  
+6. Performance evaluation (GPU vs CPU)
+
+This workflow is repeatable and demonstrates how an AI inference pipeline can be deployed on an embedded system.
+
+---
+
+## System Architecture (Pipeline)
+
+**Input → Model → Optimization → Inference → Output**
+
+- Input: Live webcam feed  
+- Model: YOLOv8n  
+- Optimization: TensorRT engine conversion  
+- Inference: GPU (TensorRT) or CPU (baseline)  
+- Output: Bounding boxes and labels displayed in real time  
+
+---
+
+## Step-by-Step Workflow
+
+---
+
+### Step 1: System Setup
+
+Update system and install required tools:
+
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install cmake wget curl
