@@ -1,7 +1,7 @@
 # Object-Detection-on-GPU-Workflow-Group-1
 Daud and Zaid Workflow
 
-# Step 1: Identify Software Frameworks, Libraries, and Pre-trained Model
+#Section 1: Identify Software Frameworks, Libraries, and Pre-trained Model
 
 ## Problem Statement
 
