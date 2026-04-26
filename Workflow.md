@@ -324,13 +324,16 @@ This shows:
 
 ## GPU vs CPU Comparison
 
-| Metric | GPU (TensorRT) | CPU |
-|------|---------------|------|
-| GPU Usage | 50–65% | 0% |
-| CPU Usage | 15–20% | 40–55% |
-| Memory | ~2.9 GB | ~4.2 GB |
-| FPS | High (Real-time) | Very Low |
-| Performance | Smooth | Laggy |
+The following table summarizes the performance differences observed between the GPU (TensorRT) and CPU implementations:
+
+| Metric | GPU (TensorRT) | CPU (Ultralytics - CPU) |
+|--------|----------------|------------------------|
+| Inference Device | Jetson GPU (TensorRT) | CPU Only |
+| GPU Utilization | ~50–65% | ~0% |
+| CPU Utilization | ~15–20% | ~40–55% |
+| Memory Usage | ~2.9 GB | ~4.0–4.2 GB |
+| FPS (Approx.) | High (Real-time, smooth) | Low (laggy, slow) |
+| System Load | Balanced | CPU Bottleneck |
 
 ---
 
