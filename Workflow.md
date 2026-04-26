@@ -135,7 +135,7 @@ make -j4
 
 ### Step 11: Navigate Back to Project Directory
 
-Make sure you are in the main project folder:
+Make sure you are in the main project folder (YoloV8-TensorRT-Jetson_Nano):
 
 ```bash
 cd ..
@@ -165,8 +165,8 @@ Remove the `//` to uncomment it:
 #define VIDEO
 ```
 
-👉 This step is required to enable webcam/video input  
-👉 If this is not done, the program will not work with live video  
+*** This step is required to enable webcam/video input  ***
+*** If this is not done, the program will not work with live video ***  
 
 ---
 
@@ -199,6 +199,13 @@ if (imagepath == "0") {
     cap.open(imagepath);
 }
 ```
+## Screenshots of code for reference:
+
+What you will find after opening main.cpp:
+<img width="964" height="414" alt="image" src="https://github.com/user-attachments/assets/761192ef-b939-44e3-95ff-45c8924cc53f" />
+
+After implemeting Step 14 code should look like:
+<img width="1181" height="664" alt="image" src="https://github.com/user-attachments/assets/8cbd08e2-cf68-4a01-8e96-8606ae2ed2e7" />
 
 ---
 
