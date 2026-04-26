@@ -23,11 +23,11 @@ Webcam Input -> YOLOv8 Model -> TensorRT Optimization -> GPU/CPU Inference -> Ou
 ---
 
 ## Workflow Steps
-
+```markdown
 ### Step 1: System Setup
 
 Commands used:
-
+```bash
 sudo apt-get update  
 sudo apt-get upgrade  
 sudo apt-get install cmake wget curl  
