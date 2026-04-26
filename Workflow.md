@@ -1,4 +1,4 @@
-# Step 2: Develop the Workflow
+# Section 2: Develop the Workflow
 
 ## Overview
 
