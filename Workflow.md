@@ -131,7 +131,7 @@ make -j4
 
 ---
 
-## Code Modifications (IMPORTANT)
+## Code Modifications (VERY IMPORTANT)
 
 ### Step 11: Navigate Back to Project Directory
 
@@ -165,8 +165,8 @@ Remove the `//` to uncomment it:
 #define VIDEO
 ```
 
-*** This step is required to enable webcam/video input  ***
-*** If this is not done, the program will not work with live video ***  
+-> This step is required to enable webcam/video input 
+-> If this is not done, the program will not work with live video 
 
 ---
 
@@ -199,7 +199,7 @@ if (imagepath == "0") {
     cap.open(imagepath);
 }
 ```
-## Screenshots of code for reference:
+## Screenshots of Code for Reference:
 
 What you will find after opening main.cpp:
 <img width="964" height="414" alt="image" src="https://github.com/user-attachments/assets/761192ef-b939-44e3-95ff-45c8924cc53f" />
@@ -239,6 +239,8 @@ cd ..
 ```
 
 You should now see **real-time object detection using webcam**.
+<img width="748" height="602" alt="image" src="https://github.com/user-attachments/assets/4835f493-38c1-49a8-b1a1-f7482ca42e95" />
+
 
 ---
 
@@ -259,6 +261,10 @@ jtop
 ---
 
 ## GPU Performance Analysis (TensorRT)
+
+** Screenshot of GPU Profiling Result: **
+<img width="1248" height="668" alt="image" src="https://github.com/user-attachments/assets/3dc58fc8-5ae0-4e46-bf34-b0d245b9014f" />
+
 
 The GPU performance was evaluated using the jtop monitoring tool while running the YOLOv8 TensorRT model on a live webcam feed.
 
@@ -336,9 +342,15 @@ Run:
 python3 ~/yolo_cpu_test.py
 ```
 
+You should now see **real-time object detection using webcam**.
+<img width="883" height="772" alt="image" src="https://github.com/user-attachments/assets/ee3f3e12-175e-464a-8eec-61b2eb09ec4e" />
+
 ---
 
 ## CPU Performance Analysis
+
+** Screenshot of CPU Performance Analysis: **
+<img width="1385" height="774" alt="image" src="https://github.com/user-attachments/assets/81c7efef-fac3-47a4-81be-f4cb918aab9d" />
 
 - CPU usage: **40–55%**
 - GPU usage: **0%**
