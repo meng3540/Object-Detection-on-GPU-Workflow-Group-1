@@ -165,7 +165,7 @@ Remove the `//` to uncomment it:
 #define VIDEO
 ```
 
-** This step is required to enable webcam/video input, If this is not done, the program will not work with live video **
+**This step is required to enable webcam/video input, If this is not done, the program will not work with live video**
 
 ---
 
