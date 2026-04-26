@@ -133,9 +133,17 @@ make -j4
 
 ## Code Modifications (IMPORTANT)
 
-### Step 11: Edit Code for Webcam Input
+### Step 11: Navigate Back to Project Directory
 
-Open file:
+Make sure you are in the main project folder:
+
+```bash
+cd ..
+```
+
+---
+
+### Step 12: Open the Code File
 
 ```bash
 nano src/main.cpp
@@ -143,16 +151,31 @@ nano src/main.cpp
 
 ---
 
-### Enable VIDEO mode
+### Step 13: Enable VIDEO Mode (CRITICAL STEP)
 
-Find:
+At the top of the file, find:
+
 ```cpp
 // #define VIDEO
 ```
 
-Change to:
+Remove the `//` to uncomment it:
+
 ```cpp
 #define VIDEO
+```
+
+👉 This step is required to enable webcam/video input  
+👉 If this is not done, the program will not work with live video  
+
+---
+
+### Step 14: Edit Code for Webcam Input
+
+Find the section below:
+
+```cpp
+VideoCapture cap(imagepath);
 ```
 
 ---
@@ -191,7 +214,7 @@ Ctrl + X
 
 ---
 
-### Step 12: Recompile
+### Step 15: Recompile
 
 ```bash
 cd build
@@ -201,7 +224,7 @@ make -j4
 
 ---
 
-### Step 13: Run Program
+### Step 16: Run Program
 
 ```bash
 cd ..
