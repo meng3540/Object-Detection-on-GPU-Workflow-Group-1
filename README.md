@@ -17,7 +17,7 @@ The main challenge in this project is not only running a pre-trained model, but 
 
 ## Possible Hardware Platforms
 
-Several hardware platforms were considered for real-time edge AI inference:
+Several hardware platforms could have been used for for real-time edge AI inference:
 
 | Hardware Platform | Description | Suitability |
 |---|---|---|
