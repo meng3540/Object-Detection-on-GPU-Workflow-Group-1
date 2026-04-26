@@ -203,7 +203,7 @@ if (imagepath == "0") {
 What you will find after opening main.cpp:
 <img width="964" height="414" alt="image" src="https://github.com/user-attachments/assets/761192ef-b939-44e3-95ff-45c8924cc53f" />
 
-After implemeting Step 14 code should look like:
+After implementing Step 14 code should look like:
 <img width="1181" height="664" alt="image" src="https://github.com/user-attachments/assets/8cbd08e2-cf68-4a01-8e96-8606ae2ed2e7" />
 
 ---
