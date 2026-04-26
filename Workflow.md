@@ -4,7 +4,7 @@
 
 This workflow implements a complete real-time object detection pipeline on an embedded Jetson device using a pre-trained YOLOv8 model optimized with TensorRT.
 
-The workflow integrates system setup, model optimization, code modification, and performance evaluation. The goal is to create a structured and repeatable pipeline for real-time AI inference on an embedded system.
+The workflow integrates system setup, model optimization, code modification, and performance evaluation. The goal is to create a structured and repeatable pipeline that demonstrates real-time AI inference on an embedded system.
 
 ---
 
@@ -12,13 +12,13 @@ The workflow integrates system setup, model optimization, code modification, and
 
 The overall system follows the pipeline below:
 
-Webcam Input -> YOLOv8 Model -> TensorRT Optimization -> GPU/CPU Inference -> Output Display
+**Webcam Input → YOLOv8 Model → TensorRT Optimization → GPU/CPU Inference → Output Display**
 
-- Input: Live webcam feed  
-- Model: YOLOv8n (pre-trained)  
-- Optimization: TensorRT engine conversion  
-- Inference: GPU (TensorRT) or CPU (baseline)  
-- Output: Bounding boxes with object labels and confidence scores  
+- **Input:** Live webcam feed  
+- **Model:** YOLOv8n (pre-trained)  
+- **Optimization:** TensorRT engine conversion  
+- **Inference:** GPU (TensorRT) or CPU (baseline)  
+- **Output:** Bounding boxes with object labels and confidence scores  
 
 ---
 
@@ -26,87 +26,116 @@ Webcam Input -> YOLOv8 Model -> TensorRT Optimization -> GPU/CPU Inference -> Ou
 
 ### Step 1: System Setup
 
-Commands used:
-```bash
-sudo apt-get update  
-sudo apt-get upgrade  
-sudo apt-get install cmake wget curl  
-```
-Verify TensorRT:
+Update the system and install required dependencies:
 
-dpkg -l | grep nvinfer  
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install cmake wget curl
+```
+
+Verify TensorRT installation:
+
+```bash
+dpkg -l | grep nvinfer
+```
 
 ---
 
 ### Step 2: Clone Repository
 
-Commands used:
-```bash
-git clone https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano.git  
-cd YoloV8-TensorRT-Jetson_Nano  
+Clone the GitHub repository:
 
-git checkout tensorrt10  
+```bash
+git clone https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano.git
+cd YoloV8-TensorRT-Jetson_Nano
 ```
+
+Switch to correct TensorRT branch:
+
+```bash
+git checkout tensorrt10
+```
+
 ---
 
 ### Step 3: Verify Model Files
 
-Commands used:
+Navigate to models folder:
 
-cd models  
-ls  
+```bash
+cd models
+ls
+```
 
 Expected files:
-- yolov8n.onnx  
-- yolov8s.onnx  
+- `yolov8n.onnx`  
+- `yolov8s.onnx`  
 
 ---
 
 ### Step 4: Configure TensorRT Environment
 
-Commands used:
+Add TensorRT tools to PATH:
 
-export PATH=$PATH:/usr/src/tensorrt/bin  
-source ~/.bashrc  
+```bash
+export PATH=$PATH:/usr/src/tensorrt/bin
+source ~/.bashrc
+```
 
 ---
 
 ### Step 5: Convert ONNX Model to TensorRT Engine
 
-Command used:
+Convert the YOLOv8 model:
 
-trtexec --onnx=yolov8n.onnx --saveEngine=yolov8n.engine --fp16  
+```bash
+trtexec --onnx=yolov8n.onnx --saveEngine=yolov8n.engine --fp16
+```
 
-This step optimizes the model for GPU inference.
+This step optimizes the model and enables fast GPU inference.
 
 ---
 
 ### Step 6: Compile the Application
 
-Commands used:
+Build the project:
 
-cd ..  
-mkdir build  
-cd build  
-cmake ..  
-make -j4  
+```bash
+cd ..
+mkdir build
+cd build
+cmake ..
+make -j4
+```
 
-Executable created: YoloV8rt  
+Executable generated:
+
+```
+YoloV8rt
+```
 
 ---
 
 ## Code Modifications
 
-### Original Code
+### Original Behavior
 
+The original repository was designed to process static image or video files using:
+
+```cpp
 VideoCapture cap(imagepath);
+```
 
-This only allows processing of static image or video files.
+This only supports offline detection.
 
 ---
 
-### Modified Code
+### Modified Code for Webcam Input
 
+To enable real-time detection, the code was modified:
+
+```cpp
 VideoCapture cap;
 
 if (imagepath == "0") {
@@ -114,52 +143,64 @@ if (imagepath == "0") {
 } else {
     cap.open(imagepath);
 }
+```
 
 ---
 
-### Frame Capture
+### Frame Capture Loop
 
+```cpp
 cap >> image;
+```
 
 ---
 
-### Purpose of Changes
+### Purpose of Modifications
 
-The original repository was designed for offline processing using stored image or video files.
+The original implementation only supported detection on stored files.
 
-The modifications enabled:
+These changes enabled:
 - Real-time webcam input  
 - Continuous frame capture  
 - Live object detection  
 
-This converts the application into a real-time embedded AI system.
+This transformed the application into a real-time embedded AI system.
 
 ---
 
 ### Step 7: Run GPU Inference
 
-Commands used:
+Run the program:
 
-cd ..  
-./YoloV8rt models/yolov8n.engine 0  
+```bash
+cd ..
+./YoloV8rt models/yolov8n.engine 0
+```
 
-0 specifies webcam input. The model runs using GPU acceleration via TensorRT.
+- `0` selects webcam  
+- Runs using GPU (TensorRT)
 
 ---
 
 ## Performance Evaluation
 
-### GPU Performance
+### GPU Performance (TensorRT)
 
-Commands used:
+Install monitoring tool:
 
-sudo apt-get install python3-pip  
-sudo -H pip3 install -U jetson-stats  
-sudo reboot  
+```bash
+sudo apt-get install python3-pip
+sudo -H pip3 install -U jetson-stats
+sudo reboot
+```
 
-jtop  
+Run monitoring:
 
-Observed results:
+```bash
+jtop
+```
+
+**Observed Results:**
 - GPU Usage: ~50–65%  
 - CPU Usage: ~15–20%  
 - FPS: ~70+  
@@ -167,13 +208,15 @@ Observed results:
 
 ---
 
-### CPU Baseline
+### CPU Baseline Implementation
 
-Command used:
+Run CPU version:
 
-python3 ~/yolo_cpu_test.py  
+```bash
+python3 ~/yolo_cpu_test.py
+```
 
-Observed results:
+**Observed Results:**
 - CPU Usage: ~40–55%  
 - GPU Usage: ~0%  
 - FPS: ~1–2  
@@ -194,20 +237,20 @@ Observed results:
 
 ## Discussion
 
-The GPU implementation significantly outperforms the CPU version due to parallel processing and TensorRT optimization. The CPU becomes a bottleneck due to sequential execution, resulting in very low FPS.
+The GPU-based implementation significantly outperforms the CPU-only version. TensorRT optimizes inference by leveraging GPU parallelism, resulting in high FPS and efficient resource usage.
 
-This demonstrates the importance of GPU acceleration for real-time AI inference on embedded systems.
+The CPU implementation becomes a bottleneck due to sequential processing, leading to low FPS and reduced responsiveness. This demonstrates that GPU acceleration is essential for real-time AI applications on embedded systems.
 
 ---
 
 ## References
 
-https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano  
-NVIDIA TensorRT Documentation  
-Ultralytics YOLOv8 Documentation  
+- https://github.com/Qengineering/YoloV8-TensorRT-Jetson_Nano  
+- NVIDIA TensorRT Documentation  
+- Ultralytics YOLOv8 Documentation  
 
 ---
 
 ## Code
 
-All modified and implemented files are available in the /code directory.
+All modified and implemented source files are available in the `/code` directory.
