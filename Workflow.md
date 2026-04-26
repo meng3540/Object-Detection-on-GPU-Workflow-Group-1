@@ -182,17 +182,30 @@ cd ..
 
 ---
 
-## Performance Evaluation
+## Installing jtop (Performance Monitoring Tool)
 
-### GPU Performance (TensorRT)
+The `jtop` tool is used to monitor system performance including CPU, GPU, memory, and power usage on the Jetson device.
 
-Install monitoring tool:
+Install `jtop` using the following steps:
 
 ```bash
+sudo apt-get update
 sudo apt-get install python3-pip
 sudo -H pip3 install -U jetson-stats
 sudo reboot
 ```
+
+After reboot, run:
+
+```bash
+jtop
+```
+
+---
+
+## Performance Evaluation
+
+### GPU Performance (TensorRT)
 
 Run monitoring:
 
